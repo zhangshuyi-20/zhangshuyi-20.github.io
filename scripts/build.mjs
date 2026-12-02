@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 // GitHub Actions 自动使用个人主页域名；本地生成使用 profile.origin。
 const origin = (process.env.SITE_ORIGIN || (process.env.GITHUB_REPOSITORY_OWNER ? `https://${process.env.GITHUB_REPOSITORY_OWNER}.github.io` : profile.origin)).replace(/\/+$/, '');
-const assetVersion = 'subtle-pde-nav-20261201';
+const assetVersion = 'responsive-pde-nav-20261202';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const href = (lang, page = 'home') => `${lang === 'zh' ? '/zh' : ''}/${page === 'home' ? '' : `${page}/`}`;
 const link = (url, label, extra = '') => `<a href="${esc(url)}"${extra}>${esc(label)}</a>`;
@@ -26,7 +26,16 @@ function header(lang, page) {
   const alternate = page === '404' ? 'home' : page;
   const name = lang === 'zh' ? `${profile.nameZh} (${profile.nameEn})` : `${profile.nameEn} (${profile.nameZh})`;
   return `<a class="skip-link" href="#main">${esc(u.skip)}</a>
-<header class="site-header" id="top"><nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main navigation'}">
+<header class="site-header" id="top">
+<div class="site-equations" aria-hidden="true">
+  <span class="site-equation equation-gravity">R<sub>μν</sub> − ½Rg<sub>μν</sub> + Λg<sub>μν</sub> = (8πG/c<sup>4</sup>)T<sub>μν</sub></span>
+  <span class="site-equation equation-wave">∂<sub>t</sub><sup>2</sup>u − c<sup>2</sup>Δu = 0</span>
+  <span class="site-equation equation-stochastic">du = (νΔu + F(u))dt + σ(u)dW<sub>t</sub></span>
+  <span class="site-equation equation-laplace">Δφ = 0</span>
+  <span class="site-equation equation-fluid">∂<sub>t</sub>u + (u·∇)u + ∇p = νΔu, ∇·u = 0</span>
+  <span class="site-equation equation-schrodinger">i∂<sub>t</sub>ψ + Δψ + |ψ|<sup>2</sup>ψ = 0</span>
+</div>
+<nav class="site-nav" aria-label="${lang === 'zh' ? '主导航' : 'Main navigation'}">
 ${link(href(lang), name, ' class="site-name"')}
 ${['home', 'research', 'teaching'].map(key => link(href(lang, key), u.nav[key], ` class="nav-link"${page === key ? ' aria-current="page"' : ''}`)).join('\n')}
 <div class="language-links">${link(href(lang === 'zh' ? 'en' : 'zh', alternate), lang === 'zh' ? 'English' : '中文', ` class="language-switch" lang="${lang === 'zh' ? 'en' : 'zh-CN'}" data-language-switch aria-label="${lang === 'zh' ? 'Switch to English' : '切换为中文'}"`)}</div>
