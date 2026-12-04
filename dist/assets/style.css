@@ -26,10 +26,19 @@ img { max-width: 100%; height: auto; }
   overflow: hidden;
   pointer-events: none;
   user-select: none;
-  color: #ccd7f6;
+  color: #152544;
   font: italic clamp(10px, .95vw, 13px)/1.1 Georgia, 'Times New Roman', serif;
 }
-.site-equation { position: absolute; white-space: nowrap; opacity: .4; transform: rotate(var(--tilt)); }
+.site-equation { position: absolute; white-space: nowrap; transform: rotate(var(--tilt)); }
+.site-equation::before {
+  content: '';
+  position: absolute;
+  inset: -2px -6px;
+  z-index: -1;
+  border-radius: 999px;
+  background: rgb(197 218 250 / .88);
+  filter: blur(2px);
+}
 .site-equation sub, .site-equation sup { font-size: .73em; line-height: 0; }
 .equation-gravity { top: 9px; left: 7%; --tilt: -4deg; }
 .equation-wave { top: 10px; left: 45%; --tilt: 10deg; }
