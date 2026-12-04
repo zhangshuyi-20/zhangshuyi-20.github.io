@@ -19,7 +19,7 @@ img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 .skip-link { position: absolute; z-index: 10; top: -100px; left: 30px; padding: 8px 14px; background: #fff; color: #0000ee; }
 .skip-link:focus { top: 8px; }
-.site-header { position: relative; background: #080f26 url('/assets/starfield-header.png') center / cover no-repeat; color: #fff; }
+.site-header { position: relative; background: #080f26 url('/assets/starfield-header.jpg') center / cover no-repeat; color: #fff; }
 .site-equations {
   position: absolute;
   inset: 0;
