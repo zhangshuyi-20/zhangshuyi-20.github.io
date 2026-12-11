@@ -296,6 +296,26 @@ export const topics = [
 // 以年份 year 排序；publishedDate 用于同年排序。本地稿件须经作者明确同意公开后加入。
 export const publications = [
   {
+    title: 'Mixing of the white noise KdV flow on the line',
+    authors: 'Lei Zhang, Bin Liu',
+    year: 2026,
+    arxiv: '2612.17147',
+    status: 'preprint',
+    url: 'https://arxiv.org/abs/2612.17147',
+    publishedDate: '2026-12-10',
+    topic: 'stochastic-pdes',
+  },
+  {
+    title: 'Mass decomposition at finite-time blow-up for the focusing mass-critical nonlinear Schrödinger equation',
+    authors: 'Lei Zhang',
+    year: 2026,
+    arxiv: '2612.14629',
+    status: 'preprint',
+    url: 'https://arxiv.org/abs/2612.14629',
+    publishedDate: '2026-12-09',
+    topic: 'dispersive-equations',
+  },
+  {
     title: 'Nonradial threshold scattering for the planar cubic--quintic NLS',
     authors: 'Bo Yang, Lei Zhang, Bin Liu',
     year: 2026,
