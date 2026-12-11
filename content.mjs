@@ -296,6 +296,15 @@ export const topics = [
 // 以年份 year 排序；publishedDate 用于同年排序。本地稿件须经作者明确同意公开后加入。
 export const publications = [
   {
+    title: 'Peakon Resolution Conjecture for the Stochastic Camassa–Holm Equation',
+    authors: 'Lei Zhang, Bin Liu',
+    year: 2026,
+    status: 'preprint',
+    url: '/files/preprints/peakon_resolution_SCH_zl.pdf',
+    publishedDate: '2026-12-11',
+    topic: 'stochastic-pdes',
+  },
+  {
     title: 'Mixing of the white noise KdV flow on the line',
     authors: 'Lei Zhang, Bin Liu',
     year: 2026,
