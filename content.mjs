@@ -36,6 +36,7 @@ export const profile = {
     { labelZh: 'arXiv', labelEn: 'arXiv', url: 'https://arxiv.org/' },
     { labelZh: 'Open Math OS', labelEn: 'Open Math OS', url: 'https://www.openmathmodel.org/' },
     { labelZh: 'ChatGPT', labelEn: 'ChatGPT', url: 'https://chatgpt.com/' },
+    { labelZh: '中国书法', labelEn: 'Chinese Calligraphy', url: 'https://cnshufa.com/' },
   ],
 };
 
