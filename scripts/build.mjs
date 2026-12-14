@@ -15,12 +15,6 @@ const sortedPapers = entries => [...entries].sort((a, b) => b.year - a.year || (
 const publishedPapers = sortedPapers(publications.filter(paper => paper.status === 'published'));
 const preprintPapers = sortedPapers(publications.filter(paper => paper.status === 'preprint'));
 
-function publicationSummary(lang) {
-  return lang === 'zh'
-    ? `${publishedPapers.length} 篇已发表论文${preprintPapers.length ? ` · ${preprintPapers.length} 篇预印本` : ''}`
-    : `${publishedPapers.length} published papers${preprintPapers.length ? ` · ${preprintPapers.length} preprints` : ''}`;
-}
-
 function header(lang, page) {
   const u = ui[lang];
   const alternate = page === '404' ? 'home' : page;
@@ -99,9 +93,7 @@ function papers(entries, { lang = 'en', start = entries.length } = {}) {
 
 function research(lang) {
   const u = ui[lang];
-  return `<h1>${esc(u.researchHeading)}</h1><p>${esc(u.researchIntro)}</p>
-<p class="publication-summary">${esc(publicationSummary(lang))}</p>
-<nav class="research-nav" aria-label="${esc(u.onThisPage)}">${[link('#publications', u.publishedPapers), ...(preprintPapers.length ? [link('#preprints', u.preprints)] : [])].join(' · ')}</nav>
+  return `<nav class="research-nav" aria-label="${esc(u.onThisPage)}">${[link('#publications', u.publishedPapers), ...(preprintPapers.length ? [link('#preprints', u.preprints)] : [])].join(' · ')}</nav>
 <section id="publications"><h2>${esc(u.publishedPapers)}</h2>${u.papersIntro ? `<p>${esc(u.papersIntro)}</p>` : ''}${publishedPapers.length ? papers(publishedPapers, { lang }) : `<p>${esc(u.papersEmpty)}</p>`}</section>
 ${preprintPapers.length ? `<section id="preprints"><h2>${esc(u.preprints)}</h2>${papers(preprintPapers, { lang })}</section>` : ''}`;
 }
