@@ -304,6 +304,7 @@ export const publications = [
     status: 'preprint',
     url: '/files/preprints/white_noise_kdv_green_uniqueness_v.pdf',
     publishedDate: '2026-12-15',
+    sortAfterArxiv: '2612.17147',
     topic: 'stochastic-pdes',
   },
   {

@@ -11,7 +11,16 @@ const assetVersion = 'brighter-equations-starfield-20261204';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const href = (lang, page = 'home') => `${lang === 'zh' ? '/zh' : ''}/${page === 'home' ? '' : `${page}/`}`;
 const link = (url, label, extra = '') => `<a href="${esc(url)}"${extra}>${esc(label)}</a>`;
-const sortedPapers = entries => [...entries].sort((a, b) => b.year - a.year || (b.publishedDate || '').localeCompare(a.publishedDate || '') || (b.arxiv || '').localeCompare(a.arxiv || ''));
+const sortedPapers = entries => {
+  const sorted = [...entries].sort((a, b) => b.year - a.year || (b.publishedDate || '').localeCompare(a.publishedDate || '') || (b.arxiv || '').localeCompare(a.arxiv || ''));
+  for (const paper of sorted.filter(entry => entry.sortAfterArxiv)) {
+    const targetIndex = sorted.findIndex(entry => entry.arxiv === paper.sortAfterArxiv);
+    if (targetIndex < 0) continue;
+    sorted.splice(sorted.indexOf(paper), 1);
+    sorted.splice(sorted.findIndex(entry => entry.arxiv === paper.sortAfterArxiv) + 1, 0, paper);
+  }
+  return sorted;
+};
 const publishedPapers = sortedPapers(publications.filter(paper => paper.status === 'published'));
 const preprintPapers = sortedPapers(publications.filter(paper => paper.status === 'preprint'));
 
