@@ -298,6 +298,15 @@ export const topics = [
 // 以年份 year 排序；publishedDate 用于同年排序。本地稿件须经作者明确同意公开后加入。
 export const publications = [
   {
+    title: 'Uniqueness of KdV Green solutions from white noise',
+    authors: 'Lei Zhang',
+    year: 2026,
+    status: 'preprint',
+    url: '/files/preprints/white_noise_kdv_green_uniqueness_v.pdf',
+    publishedDate: '2026-12-15',
+    topic: 'stochastic-pdes',
+  },
+  {
     title: 'Peakon Resolution Conjecture for the Stochastic Camassa–Holm Equation',
     authors: 'Lei Zhang, Bin Liu',
     year: 2026,
